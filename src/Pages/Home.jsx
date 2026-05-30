@@ -1,36 +1,19 @@
 import { useContext } from "react";
 import { BlogContext } from "../Context/BlogContextConfig";
 import { Link } from "react-router-dom";
+import "./Home.css";
 
 export default function Home() {
   const { blogs } = useContext(BlogContext);
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(3, 1fr)",
-        gap: "20px",
-        padding: "20px",
-      }}
-    >
+    <div className="home-container">
       {blogs.map((blog) => (
-        <div
-          key={blog.id}
-          style={{
-            border: "1px solid black",
-            padding: "20px",
-            borderRadius: "10px",
-          }}
-        >
+        <div key={blog.id} className="blog-card">
           <h2>{blog.title}</h2>
-
-          <p>
-            {blog.description.slice(0, 50)}
-          </p>
-
+          <p>{blog.description.slice(0, 50)}...</p>
           <Link to={`/blog/${blog.id}`}>
-            <button>show more</button>
+            <button>Show More</button>
           </Link>
         </div>
       ))}
